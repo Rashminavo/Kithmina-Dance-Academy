@@ -1,6 +1,5 @@
 import Layout from '../components/Layout';
 import Divider from '../components/Divider';
-import Link from 'next/link';
 import Image from 'next/image';
 import OnePageSections from '../components/OnePageSections';
 
@@ -35,16 +34,13 @@ export default function Home() {
         <Divider />
 
         <div className="cta-row">
-          <Link href="/#countdown" className="btn solid">
-            කාල ගණනය බලන්න
-          </Link>
-          <Link href="/#venue" className="btn outline">
+          <a href="#venue" className="btn outline">
             ස්ථානය බලන්න
-          </Link>
+          </a>
         </div>
       </section>
 
-      <OnePageSections />
+      <div id="venue"><OnePageSections /></div>
     </Layout>
   );
 }
