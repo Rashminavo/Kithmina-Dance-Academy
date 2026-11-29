@@ -1,88 +1,187 @@
-﻿import { useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 
 export default function Home() {
   const router = useRouter();
   const [isOpening, setIsOpening] = useState(false);
 
+  useEffect(() => {
+    document.body.classList.add('locked');
+
+    return () => {
+      document.body.classList.remove('locked');
+    };
+  }, []);
+
   const openInvitation = () => {
+    if (isOpening) return;
+
     setIsOpening(true);
-    window.setTimeout(() => router.push('/invitation'), 650);
+    document.body.classList.remove('locked');
+
+    window.setTimeout(() => {
+      router.push('/invitation');
+    }, 1400);
   };
 
   return (
-    <main className={`invitation-launcher${isOpening ? ' is-opening' : ''}`}>
-      <button
-        className="open-invitation"
-        type="button"
-        onClick={openInvitation}
-        disabled={isOpening}
-      >
-        විවෘත කරන්න 
-      </button>
+    <main className={`invitation-gate${isOpening ? ' is-opening' : ''}`}>
+      <div className="curtain curtain-left" aria-hidden="true" />
+      <div className="curtain curtain-right" aria-hidden="true" />
+
+      <section className="seal" aria-labelledby="invitation-title">
+        <div className="seal-emblem" aria-hidden="true">❁</div>
+
+        <h1 id="invitation-title">කලඑළි මංගල්‍ය 2026</h1>
+        <p>කිත්මිණ නර්තන පාසලෙන් ඔබට විශේෂ ආරාධනාවක්</p>
+
+        <button
+          className="open-invitation"
+          type="button"
+          onClick={openInvitation}
+          disabled={isOpening}
+        >
+          ආරාධනාව විවෘත කරන්න
+        </button>
+      </section>
 
       <style jsx>{`
-        .invitation-launcher {
-          background:
-            radial-gradient(ellipse at 50% 48%, rgba(255, 251, 242, 0.82), rgba(250, 236, 215, 0.48) 100%),
-            repeating-linear-gradient(115deg, rgba(160, 112, 55, 0.025) 0, rgba(160, 112, 55, 0.025) 1px, transparent 1px, transparent 5px),
-            repeating-linear-gradient(25deg, rgba(135, 88, 42, 0.018) 0, rgba(135, 88, 42, 0.018) 1px, transparent 1px, transparent 7px),
-            #fbf0de;
-          color: #651c2a;
-          display: grid;
-          inset: 0;
-          place-items: center;
-          overflow: hidden;
-          position: fixed;
-          transition: opacity 650ms ease, transform 650ms ease;
-          width: 100vw;
-          height: 100vh;
-          height: 100dvh;
-          min-height: 100%;
+        :global(*) {
+          box-sizing: border-box;
         }
 
-        .invitation-launcher.is-opening {
-          opacity: 0;
-          transform: scale(1.025);
+        :global(body) {
+          margin: 0;
+          font-family: 'Noto Serif Sinhala', 'Iskoola Pota', 'Nirmala UI', serif;
+        }
+
+        :global(body.locked) {
+          overflow: hidden;
+        }
+
+        .invitation-gate {
+          --purple: #351052;
+          --magenta: #9b176f;
+          --gold: #f2cf72;
+          --gold-light: #fff0b3;
+          --gold-dark: #a96c20;
+
+          position: fixed;
+          inset: 0;
+          z-index: 9999;
+          display: grid;
+          place-items: center;
+          width: 100%;
+          height: 100vh;
+          height: 100dvh;
+          overflow: hidden;
+          background: var(--purple);
+          color: var(--gold-light);
+          font-family: 'Noto Serif Sinhala', 'Iskoola Pota', 'Nirmala UI', serif;
+        }
+
+        .curtain {
+          position: absolute;
+          inset-block: 0;
+          width: 50.5%;
+          background:
+            repeating-linear-gradient(
+              90deg,
+              rgba(255, 255, 255, 0.045) 0,
+              rgba(255, 255, 255, 0.045) 2px,
+              transparent 10px,
+              rgba(0, 0, 0, 0.12) 22px,
+              transparent 34px
+            ),
+            linear-gradient(135deg, var(--purple), var(--magenta) 55%, #5b145e);
+          transition: transform 1.4s ease-in-out;
+        }
+
+        .curtain-left {
+          left: 0;
+          border-right: 3px solid var(--gold);
+          box-shadow: 5px 0 18px rgba(0, 0, 0, 0.25);
+        }
+
+        .curtain-right {
+          right: 0;
+          border-left: 3px solid var(--gold);
+          box-shadow: -5px 0 18px rgba(0, 0, 0, 0.25);
+        }
+
+        .seal {
+          position: relative;
+          z-index: 1;
+          width: min(90vw, 680px);
+          padding: clamp(1.5rem, 5vw, 3.5rem);
+          text-align: center;
+          transition: opacity 550ms ease, transform 550ms ease;
+        }
+
+        .seal-emblem {
+          display: grid;
+          place-items: center;
+          width: clamp(64px, 14vw, 104px);
+          aspect-ratio: 1;
+          margin: 0 auto clamp(16px, 3vw, 24px);
+          border: 2px solid var(--gold-light);
+          border-radius: 50%;
+          background: radial-gradient(
+            circle at 35% 30%,
+            var(--gold-light),
+            var(--gold) 48%,
+            var(--gold-dark)
+          );
+          box-shadow:
+            0 0 18px rgba(255, 220, 130, 0.65),
+            0 0 48px rgba(255, 200, 90, 0.25);
+          color: #5a2850;
+          font-size: clamp(32px, 7vw, 56px);
+          line-height: 1;
+        }
+
+        .seal h1 {
+          margin: 0 0 12px;
+          color: var(--gold-light);
+          font-size: clamp(24px, 5vw, 45px);
+          line-height: 1.4;
+          text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+        }
+
+        .seal p {
+          max-width: 38rem;
+          margin: 0 auto clamp(24px, 4vw, 36px);
+          color: #fff3d0;
+          font-size: clamp(16px, 3.2vw, 22px);
+          line-height: 1.8;
         }
 
         .open-invitation {
-          appearance: none;
-          background: linear-gradient(180deg, #9b0008 0%, #830008 48%, #690008 100%);
-          border: 2px solid #d39425;
-          border-radius: 999px;
-          box-shadow: 0 15px 26px rgba(95, 53, 25, 0.28), inset 0 1px 0 rgba(255, 238, 190, 0.28), inset 0 -2px 0 rgba(70, 0, 4, 0.4);
-          color: #fffaf0;
-          cursor: pointer;
-          font-family: 'Noto Serif Sinhala', 'Georgia', serif;
-          font-size: clamp(17px, 2.4vw, 23px);
-          font-weight: 500;
-          letter-spacing: 0.015em;
-          min-height: clamp(76px, 9vw, 142px);
-          min-width: min(700px, 76vw);
-          padding: 14px 48px;
           position: relative;
-          transition: box-shadow 240ms ease, filter 240ms ease, transform 240ms ease;
-          z-index: 1;
+          border: 1px solid var(--gold-light);
+          border-radius: 999px;
+          padding: 0.85em 1.65em;
+          background: linear-gradient(180deg, #ffe9a0, #d7a83e);
+          box-shadow:
+            0 5px 18px rgba(0, 0, 0, 0.28),
+            inset 0 1px 0 rgba(255, 255, 255, 0.65);
+          color: #4c174d;
+          cursor: pointer;
+          font-family: inherit;
+          font-size: clamp(16px, 3.2vw, 20px);
+          font-weight: 700;
+          transition: transform 200ms ease, box-shadow 200ms ease;
         }
 
-        .open-invitation::before {
-          border: 1px solid rgba(255, 218, 126, 0.94);
-          border-radius: inherit;
-          content: '';
-          inset: 5px;
-          pointer-events: none;
-          position: absolute;
-        }
-
-        .open-invitation:hover {
-          box-shadow: 0 16px 32px rgba(69, 25, 28, 0.29), 0 0 22px rgba(227, 177, 67, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-          filter: brightness(1.08);
+        .open-invitation:hover:not(:disabled) {
           transform: translateY(-2px);
+          box-shadow:
+            0 8px 22px rgba(0, 0, 0, 0.32),
+            inset 0 1px 0 rgba(255, 255, 255, 0.7);
         }
 
         .open-invitation:focus-visible {
-          outline: 2px solid #a47d42;
+          outline: 3px solid #fff;
           outline-offset: 5px;
         }
 
@@ -90,32 +189,31 @@ export default function Home() {
           cursor: wait;
         }
 
-        @media (max-width: 480px) {
-          .open-invitation {
-            justify-self: center;
-            align-self: center;
-            margin: 0;
-            min-height: 68px;
-            min-width: min(350px, 78vw);
-            padding-inline: 28px;
-          }
+        .is-opening .seal {
+          opacity: 0;
+          transform: scale(0.78);
+        }
+
+        .is-opening .curtain-left {
+          transform: translateX(-101%);
+        }
+
+        .is-opening .curtain-right {
+          transform: translateX(101%);
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .invitation-launcher,
+          .curtain,
+          .seal,
           .open-invitation {
             transition-duration: 0.01ms;
           }
         }
       `}</style>
+
+      <style jsx global>{`
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Sinhala:wght@400;600;700&display=swap');
+      `}</style>
     </main>
   );
 }
-
-
-
-
-
-
-
-
