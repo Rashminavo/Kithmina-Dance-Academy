@@ -40,7 +40,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div id="venue"><OnePageSections /></div>
+      <OnePageSections />
     </Layout>
   );
 }
