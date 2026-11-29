@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Divider from './Divider';
 
-const EVENT_DATE = '2026-12-13T07:45:00+05:00';
+// Sri Lanka time = UTC+05:30
+const EVENT_DATE = '2026-12-13T07:45:00+05:30';
+
 const STUDENTS = [
   {
     name: 'වියනකන්කානාම්ලාගේ ගිෂාන් කාවින්ග පෙරේරා',
@@ -124,41 +126,97 @@ const STUDENTS = [
 ];
 
 const AGENDA = [
-  { time: 'පෙ.ව.5.00', title: 'හිසවෙස් හා පාහිම්පත් පැළදවීම'},
-  { time: 'පෙ.ව.6.45', title: 'රංග භූමියට ප්‍රවිශ්ට වීම හා මගුල් බෙර වාදනය'},
-  { time: 'පෙ.ව.7.00', title: 'යාතිකාව'},
-  { time: 'පෙ.ව.7.30', title: 'ඡායාරූප ගැනීම'},
-  { time: 'පෙ.ව.7.50', title: 'මංගලම් නර්තනය'},
-  { time: 'පෙ.ව.8.30', title: 'තේවා පද නර්තනය'},
-  { time: 'පෙ.ව.8.45', title: 'ආරාධිත ගුරු වන්දනාව'},
-  { time: 'පෙ.ව.9.00', title: 'යක්ඇනුම නර්තනය'},
-  { time: 'පෙ.ව.9.45', title: 'ප්‍රධාන ආරාධිත අමුත්තාගේ කතාව'},
-  { time: 'පෙ.ව.10.00', title: 'කුවේණි අස්නය නර්තනය'},
-  { time: 'පෙ.ව.10.30', title: 'උදයප්‍රිය කුමාර ගුරුතුමාගේ කතාව, අමිල ඉලුක්කුඹුර ගුරුතුමාගේ කතාව'},
-  { title: 'මව්පිය වන්දනාව'},
-  { title: 'ගුරු වන්දනාව'},
-  { title: 'තේ පැන් සංග්‍රහය'}
+  {
+    title: 'පෙර දින චාරිත්‍ර',
+    when: '12 වන ශනි දිනය',
+    place: 'ශ්‍රී නන්දාරාම පුරාණ විහාරය',
+    items: [
+      { time: 'සවස 4.00 - 5.30', title: 'බෝධි පූජාමය පින්කම' },
+      { time: 'සවස 6.00 - 10.00', title: 'හඟල යැදීම' },
+    ],
+  },
+  {
+    title: 'එදිනට පූර්ව චාරිත්‍ර',
+    when: '13 වන ඉරු දින',
+    place: 'ශ්‍රී නන්දාරාම පුරාණ විහාරය',
+    items: [
+      { time: 'අළුයම 2.15 - 2.45', title: 'පිරිමි ළමුන් ස්නානය' },
+      { time: 'අළුයම 2.45 - 3.30', title: 'ගැහැණු ළමුන් ස්නානය' },
+      { time: 'අළුයම 3.45 - 5.00', title: 'වස්ත්‍ර වැළඳීම හා සූදානම් වීම' },
+      { time: 'අළුයම 5.20 - 5.55', title: 'ආධුනික නර්තන ශිල්පීන්ට හිස වෙස් පැළඳවීම' },
+      { time: 'අළුයම 6.00 - 6.20', title: 'ආධුනික නර්තන ශිල්පිනියන්ට ශීර්ෂාභරණ පැළඳවීම' },
+    ],
+  },
+  {
+    title: 'උත්සවසභාව',
+    when: '13 වන ඉරු දින',
+    place: 'නව සමගි ක්‍රීඩාපිටිය',
+    items: [
+      { time: 'අළුයම 6.20 - 6.50', title: 'ආධුනික ශිල්පීන් සභා ගර්භයට පෙරහරින් කැඳවාගෙන පැමිණීම' },
+      { time: 'උදෑසන 6.45 - 8.00', title: 'කැවිලි මේසය ආරම්භ කිරීම' },
+      { time: 'උදෑසන 7.00 - 7.10', title: 'සමූහ ඡායාරූපය ගැනීම' },
+      { time: 'උදෑසන 7.10 - 7.35', title: 'මහායාතිකාව හා යහන් නිළ කිරීම' },
+      { time: 'උදෑසන 7.35 - 7.55', title: 'මගුල් බෙර වාදනය' },
+      { time: 'උදෑසන 7.55 - 8.05', title: 'පන්සිල් සමාදම් වීම හා උත්සව' },
+      { time: 'උදෑසන 8.05 - 8.10', title: 'උත්සව සභා ආරම්භය' },
+      { time: 'උදෑසන 8.10 - 8.15', title: 'පිළිගැනීමේ කතාව' },
+      { time: 'උදෑසන 8.15 - 9.00', title: 'නමස්කාරය හා මංගල නර්තනය' },
+      { time: 'උදෑසන 9.00 - 9.10', title: 'මා පිය වන්දනාව' },
+      { time: 'උදෑසන 9.10 - 9.20', title: 'ජගත් ගුණවර්ධන ගුරුපියාණන්ගේ අදහස් දැක්වීම' },
+      { time: 'උදෑසන 9.20 - 9.25', title: 'ආධුනික ශිල්පීන්ට සහතිකපත් ප්‍රධානය - පළමු අදියර' },
+      { time: 'උදෑසන 9.25 - 9.40', title: 'ආරාධිත ගුරු මව්පියවරුන් වෙනුවෙන් ගුරු පඬුරු පිරිනැමීම' },
+      { time: 'උදෑසන 9.40 - 9.55', title: 'දෙවන නර්තනය - සත්කෝරලයේ බුලත් පදය' },
+      { time: 'උදෑසන 9.55 - 10.05', title: 'මහේෂ් උමගීලිය ගුරුපියාණන්ගේ අදහස් දැක්වීම' },
+      { time: 'උදෑසන 10.05 - 10.10', title: 'ආධුනික ශිල්පීන්ට සහතිකපත් ප්‍රධානය - දෙවන අදියර' },
+      { time: 'උදෑසන 10.10 - 10.20', title: 'කිත්මිණ නර්තන පාසලේ ආදී හා වත්මන් සිසු නර්තනය' },
+      { time: 'උදෑසන 10.20 - 10.35', title: 'කිත්මිණ නර්තන පාසල 2026 වසරේ ලැබූ ජයග්‍රාහී සහතික පත්‍ර පිරිනැමීම' },
+      { time: 'උදෑසන 10.35 - 11.15', title: 'කුවේණි අස්න පර්යේෂණාත්මක පෙළපාලිය' },
+      { time: 'උදෑසන 11.15 - 11.20', title: 'ආචාර්ය රවිබන්දු විද්‍යාපති ගුරුපියාණන්ගේ අදහස් දැක්වීම' },
+      { time: 'උදෑසන 11.20 - 11.25', title: 'ආධුනික ශිල්පීන්ට සහතිකපත් ප්‍රධානය - තෙවන අදියර' },
+      { time: 'උදෑසන 11.25 - 11.30', title: 'ගුරු වන්දනාව' },
+      { time: 'උදෑසන 11.30 - 11.35', title: 'ස්තුති කතාව' },
+      { time: 'උදෑසන 11.35 - 11.40', title: 'සභා නිමාව' },
+    ],
+  },
 ];
+
 const PHOTOS = [
   '/gallery6.jpg',
   '/gallery1.jpg',
   '/gallery11.jpg',
-  '/gallery8.jpg',  
+  '/gallery8.jpg',
   '/gallery10.jpg',
   '/gallery3.jpg',
   '/gallery2.jpg',
-  '/gallery5.jpg',  
-  '/gallery7.jpg',  
-  '/gallery9.jpg',  
+  '/gallery5.jpg',
+  '/gallery7.jpg',
+  '/gallery9.jpg',
   '/gallery12.jpg',
-  '/gallery13.jpg'
-  
+  '/gallery13.jpg',
 ];
-const MAPS_QUERY = 'Sri Thilakarama Viharaya, Madapatha Rd, Piliyandala';
-const VENUE_NAME = MAPS_QUERY;
+
+// NOTE: coordinates were taken from your two Google Maps links.
+// If the temple / ground are the other way round, just swap the two `link`, `lat`, `lng` sets.
+const VENUES = [
+  {
+    name: 'ශ්‍රී නන්දාරාම පුරාණ විහාරය',
+    note: 'පෙර දින හා එදිනට පූර්ව චාරිත්‍ර',
+    lat: 6.7801728,
+    lng: 79.9477234,
+    link: 'https://maps.app.goo.gl/YUSFNmVQ8UhqEdj76',
+  },
+  {
+    name: 'නව සමගි ක්‍රීඩාපිටිය',
+    note: 'උත්සවසභාව (SOS ළමා ගම්මානය ඉදිරිපිට)',
+    lat: 6.7791204,
+    lng: 79.9499283,
+    link: 'https://maps.app.goo.gl/FgDuppPVPKFs97SbA',
+  },
+];
+
 const CONTACTS = [
-  { name: '[හරීන්ද්‍ර චාමර ගුරුතුමා]', role: 'නර්තන ගුරුවරයා', phone: '070 406 0715'},
-  { name: '[රශ්මි තරූෂා ගුරුතුමිය]', role: 'නර්තන ගුරුවරයා', phone: '071 872 0044'},
+  { name: 'හරීන්ද්‍ර චාමර ගුරුතුමා', role: 'නර්තන ගුරුවරයා', phone: '070 406 0715' },
+  { name: 'රශ්මි තරූෂා ගුරුතුමිය', role: 'නර්තන ගුරුවරයා', phone: '071 872 0044' },
 ];
 
 function getTimeLeft() {
@@ -185,27 +243,40 @@ function CountdownSection() {
   }, []);
 
   const pad = (n) => String(n).padStart(2, '0');
+
+  // 13 Dec 2026, 6.20 AM - 11.40 AM Sri Lanka time (= 00:50Z - 06:10Z)
   const calendarUrl =
     'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' +
-    encodeURIComponent('Ves Ceremony') +
-    '&dates=20260801T013000Z/20260801T040000Z&details=' +
-    encodeURIComponent('You are invited to the Ves Ceremony.') +
+    encodeURIComponent('කලඑළි මංගල්‍ය 2026 - කිත්මිණ නර්තන පාසල') +
+    '&dates=20261213T005000Z/20261213T061000Z&details=' +
+    encodeURIComponent('කලඑළි අභිෂේකප්‍රාප්ත උළෙලට ඔබට ගෞරවනීය ආරාධනාවයි.') +
     '&location=' +
-    encodeURIComponent(VENUE_NAME);
+    encodeURIComponent(VENUES[1].name);
+
+  const boxes = [
+    ['දින', time && time.days],
+    ['පැය', time && pad(time.hours)],
+    ['මිනිත්තු', time && pad(time.minutes)],
+    ['තත්පර', time && pad(time.seconds)],
+  ];
 
   return (
     <>
-      <span className="eyebrow">Time remaining</span>
-      <h2 className="title">Until the auspicious moment</h2>
+      <span className="eyebrow">ඉතිරි කාලය</span>
+      <h2 className="title">සුභ මුහුර්තයට තව</h2>
       <Divider />
       <div className="cd-grid">
-        <div className="cd-box"><div className="num">{time ? pad(time.days) : '--'}</div><div className="lbl">Days</div></div>
-        <div className="cd-box"><div className="num">{time ? pad(time.hours) : '--'}</div><div className="lbl">Hours</div></div>
-        <div className="cd-box"><div className="num">{time ? pad(time.minutes) : '--'}</div><div className="lbl">Minutes</div></div>
-        <div className="cd-box"><div className="num">{time ? pad(time.seconds) : '--'}</div><div className="lbl">Seconds</div></div>
+        {boxes.map(([label, value]) => (
+          <div className="cd-box" key={label}>
+            <div className="num">{time ? value : '--'}</div>
+            <div className="lbl">{label}</div>
+          </div>
+        ))}
       </div>
       <div className="cta-row">
-        <a className="btn solid" href={calendarUrl} target="_blank" rel="noreferrer">Add to calendar</a>
+        <a className="btn solid" href={calendarUrl} target="_blank" rel="noreferrer">
+          දින දර්ශනයට එක් කරන්න
+        </a>
       </div>
     </>
   );
@@ -214,19 +285,35 @@ function CountdownSection() {
 function StudentsSection() {
   return (
     <>
-      <span className="eyebrow">Honoured this year</span>
-      <h2 className="title">Students Receiving Ves</h2>
+      <span className="eyebrow">මෙවර අභිෂේකය</span>
+      <h2 className="title">කලඑළි අභිෂේකප්‍රාප්ත ශිෂ්‍ය ශිෂ්‍යාවෝ</h2>
       <Divider />
       <div className="s-grid">
-        {STUDENTS.map((s, i) => (
-          <div className="s-card" key={i}>
-            <div className="photo student-photo">
-              <img src={s.photo} alt={s.name} />
+        {STUDENTS.map((s) => {
+          const rows = [
+            ['වයස', s.age],
+            ['උපන් දිනය', s.dob],
+            ['පාසල', s.school],
+            ['මව', s.mother],
+            ['පියා', s.father],
+          ];
+          return (
+            <div className="s-card" key={s.photo}>
+              <div className="photo student-photo">
+                <img src={s.photo} alt={s.name} loading="lazy" />
+              </div>
+              <h3>{s.name}</h3>
+              <dl className="s-details">
+                {rows.map(([label, value]) => (
+                  <div className="s-row" key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-            <h3>{s.name}</h3>
-            <div className="batch">{s.batch}</div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </>
   );
@@ -235,21 +322,30 @@ function StudentsSection() {
 function AgendaSection() {
   return (
     <>
-      <span className="eyebrow">න්‍යාය පත්‍රය</span>
+      <span className="eyebrow">උත්සව වැඩසටහන</span>
       <h2 className="title">න්‍යාය පත්‍රය</h2>
       <Divider />
-      <div className="timeline">
-        {AGENDA.map((item, i) => (
-          <div className="t-item" key={i}>
-            <div className="t-icon">{i + 1}</div>
-            <div className="t-body">
-              <div className="time">{item.time}</div>
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
-            </div>
+      {AGENDA.map((group) => (
+        <div className="agenda-group" key={group.title}>
+          <div className="agenda-head">
+            <h3>{group.title}</h3>
+            <p>
+              {group.when} • {group.place}
+            </p>
           </div>
-        ))}
-      </div>
+          <div className="timeline">
+            {group.items.map((item, i) => (
+              <div className="t-item" key={`${group.title}-${i}`}>
+                <div className="t-icon">{i + 1}</div>
+                <div className="t-body">
+                  <div className="time">{item.time}</div>
+                  <h3>{item.title}</h3>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
     </>
   );
 }
@@ -283,13 +379,26 @@ function VenueSection() {
   return (
     <>
       <span className="eyebrow">මාර්ග උපදෙස්</span>
-      <h2 className="title">ස්ථානය</h2>
+      <h2 className="title">ස්ථාන</h2>
       <Divider />
       <div className="venue-grid">
-        <div className="map-slot">
-          <iframe loading="lazy" src={`https://www.google.com/maps?q=${encodeURIComponent(MAPS_QUERY)}&output=embed`} />
-        </div>
-        
+        {VENUES.map((v) => (
+          <div className="venue-card" key={v.name}>
+            <h3>{v.name}</h3>
+            <p className="v-note">{v.note}</p>
+            <div className="map-slot">
+              <iframe
+                title={v.name}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                src={`https://www.google.com/maps?q=${v.lat},${v.lng}&z=17&output=embed`}
+              />
+            </div>
+            <a className="btn solid" href={v.link} target="_blank" rel="noreferrer">
+              Google Maps හි විවෘත කරන්න
+            </a>
+          </div>
+        ))}
       </div>
     </>
   );
@@ -302,13 +411,15 @@ function ContactSection() {
       <h2 className="title">සම්බන්ධ වන්න</h2>
       <Divider />
       <div className="c-grid">
-        {CONTACTS.map((c, i) => (
-          <div className="c-card" key={i}>
+        {CONTACTS.map((c) => (
+          <div className="c-card" key={c.phone}>
             <div className="avatar">♥</div>
             <h3>{c.name}</h3>
             <div className="role">{c.role}</div>
             <a href={`tel:+94${digitsOnly(c.phone).slice(1)}`}>{c.phone}</a>
-            <a href={`https://wa.me/94${digitsOnly(c.phone).slice(1)}`} target="_blank" rel="noreferrer">WhatsApp</a>
+            <a href={`https://wa.me/94${digitsOnly(c.phone).slice(1)}`} target="_blank" rel="noreferrer">
+              WhatsApp
+            </a>
           </div>
         ))}
       </div>
