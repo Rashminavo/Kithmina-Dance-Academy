@@ -182,17 +182,13 @@ const AGENDA = [
 
 const PHOTOS = [
   '/gallery6.jpg',
-  '/gallery1.jpg',
-  '/gallery11.jpg',
-  '/gallery8.jpg',
-  '/gallery10.jpg',
-  '/gallery3.jpg',
   '/gallery2.jpg',
+  '/gallery8.jpg',
+  '/gallery3.jpg',  
   '/gallery5.jpg',
   '/gallery7.jpg',
   '/gallery9.jpg',
-  '/gallery12.jpg',
-  '/gallery13.jpg',
+  '/gallery1.jpg'
 ];
 
 // NOTE: coordinates were taken from your two Google Maps links.
