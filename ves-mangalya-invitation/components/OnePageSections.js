@@ -181,8 +181,8 @@ const AGENDA = [
 ];
 
 const PHOTOS = [
-  '/gallery6.jpg',
   '/gallery2.jpg',
+  '/gallery6.jpg',  
   '/gallery8.jpg',
   '/gallery3.jpg',  
   '/gallery5.jpg',
