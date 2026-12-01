@@ -199,14 +199,14 @@ const VENUES = [
     note: 'පෙර දින හා එදිනට පූර්ව චාරිත්‍ර',
     lat: 6.7801728,
     lng: 79.9477234,
-    link: 'https://maps.app.goo.gl/YUSFNmVQ8UhqEdj76',
+    link: 'https://maps.app.goo.gl/FgDuppPVPKFs97SbA',
   },
   {
     name: 'නව සමගි ක්‍රීඩාපිටිය',
     note: 'උත්සවසභාව (SOS ළමා ගම්මානය ඉදිරිපිට)',
     lat: 6.7791204,
     lng: 79.9499283,
-    link: 'https://maps.app.goo.gl/FgDuppPVPKFs97SbA',
+    link: 'https://maps.app.goo.gl/YUSFNmVQ8UhqEdj76',    
   },
 ];
 
