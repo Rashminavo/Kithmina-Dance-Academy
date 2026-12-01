@@ -13,7 +13,7 @@ const STUDENTS = [
     school: 'තර්ස්ටන් විදුහල, කොළඹ',
     mother: 'M.A රේණුකා',
     father: 'W.K සරත් වසන්ත',
-    photo: '/student1.jpeg',
+    photo: '/student1.jpg',
   },
   {
     name: 'තෙල්ගේ ඉදූෂ මෙත්සර පීරිස්',
@@ -22,7 +22,7 @@ const STUDENTS = [
     school: 'ලලිත් ඇතුලත් මුදලි විදුහල - ගල්කිස්ස',
     mother: 'ප්‍රියංගිකා මංචනායක',
     father: 'තෙල්ගේ ඉන්දික පීරිස්',
-    photo: '/student2.jpeg',
+    photo: '/student2.jpg',
   },
   {
     name: 'බලාපුවඩුගේ හිරුනි නවෝද්‍යා සෙව්මිණි මෙන්ඩිස්',
@@ -31,7 +31,7 @@ const STUDENTS = [
     school: 'ජයලත් අප ස්වාමීදූගේ කන්‍යාරාමය',
     mother: 'නිශාදි මල්කා ප්‍රනාන්දු',
     father: 'සංජීව මහේන්ද්‍ර මෙන්ඩිස්',
-    photo: '/student3.jpeg',
+    photo: '/student3.jpg',
   },
   {
     name: 'අකිත්මා දෙනෙත්මි භාග්‍යා විදානආරච්චි',
@@ -40,7 +40,7 @@ const STUDENTS = [
     school: 'ආනන්ද බාලිකා විද්‍යාලය',
     mother: 'නිලු කාංචනා',
     father: 'ප්‍රදීප් කුමාර විදානආරච්චි',
-    photo: '/student4.jpeg',
+    photo: '/student4.jpg',
   },
   {
     name: 'කවීෂා නෙතලි රශ්මිකා වල්පොල',
@@ -49,7 +49,7 @@ const STUDENTS = [
     school: 'ලුම්බිණි විද්‍යාලය, කොළඹ 05',
     mother: 'කුසුමා සේනානායක',
     father: 'වල්පොලගේ දයානන්ද පෙරේරා',
-    photo: '/student5.jpeg',
+    photo: '/student5.jpg',
   },
   {
     name: 'දිල්තිනී චනුමි මෙනාදි පිරීස්',
@@ -58,7 +58,7 @@ const STUDENTS = [
     school: 'කොළඹ කාන්තා විද්‍යාලය',
     mother: 'චන්දිමා උපුලි',
     father: 'චාමර පීරිස්',
-    photo: '/student6.jpeg',
+    photo: '/student6.jpg',
   },
   {
     name: 'හේවා ෆොන්සේකාගේ ඈන් අමාෂි ඉනුරි ෆොන්සේකා',
@@ -67,7 +67,7 @@ const STUDENTS = [
     school: 'ජයලත් අප ස්වාමීදූගේ කන්‍යාරාමය',
     mother: 'මල්කා හේරත්',
     father: 'රවීන්ද්‍ර ෆොන්සේකා',
-    photo: '/student7.jpeg',
+    photo: '/student7.jpg',
   },
   {
     name: 'තිලකච්චාරිගේ ලිසෙනි උදම්ති දෙව්ලිනි',
@@ -76,7 +76,7 @@ const STUDENTS = [
     school: 'විශාඛා විද්‍යාලය, කොළඹ',
     mother: 'මේනකා රෝෂිණී පෙරේරා',
     father: 'චමීර චතුරංග',
-    photo: '/student8.jpeg',
+    photo: '/student8.jpg',
   },
   {
     name: 'තේවරාතන්ත්‍රිගේ දිනුෂි නිතරා කවිනි ප්‍රනාන්දු',
@@ -85,7 +85,7 @@ const STUDENTS = [
     school: 'සිරිමාවෝ බණ්ඩාරනායක විද්‍යාලය, කොළඹ',
     mother: 'කුමරි සකුරා නිලක්ෂි ජයසේන',
     father: 'දිනේෂ් සනද කැලුම් ප්‍රනාන්දු',
-    photo: '/student9.jpeg',
+    photo: '/student9.jpg',
   },
   {
     name: 'කහටපිටිය කංකානමලාගේ සෙනුරි විහංගා කහටපිටිය',
@@ -94,7 +94,7 @@ const STUDENTS = [
     school: 'අනුලා විද්‍යාලය',
     mother: 'වසන්තා රාජපක්ෂ',
     father: 'අතුල කුමාර කහටපිටිය',
-    photo: '/student10.jpeg',
+    photo: '/student10.jpg',
   },
   {
     name: 'මැටිවල ආරච්චිගේ කෞමදි දුලනි නිම්රාදා',
@@ -103,7 +103,7 @@ const STUDENTS = [
     school: 'වේල්ස් කුමරි විද්‍යාලය, මොරටුව',
     mother: 'රජිතා සමන්මලී',
     father: 'ලලිත් ගුණවන්ශ',
-    photo: '/student11.jpeg',
+    photo: '/student11.jpg',
   },
   {
     name: 'අමුනෙ හේනෙ මුදියන්සේලාගේ තිසුලි සෙදස්නා ජයතිලක',
@@ -112,7 +112,7 @@ const STUDENTS = [
     school: 'අනුලා විද්‍යාලය',
     mother: 'සන්ද්‍යා දමයන්ති රාජපක්ෂ',
     father: 'සුදේශ් ඉන්දික ජයතිලක',
-    photo: '/student12.jpeg',
+    photo: '/student12.jpg',
   },
   {
     name: 'වන්නකු වත්ත වඩුගේ ලවන්‍යා ලොතිකා',
@@ -121,7 +121,7 @@ const STUDENTS = [
     school: 'බප/පිලි හර්මන් මයිනර් විදුහල',
     mother: 'තනුජා ගීතාන්ජලී',
     father: 'එරන්ද කුමාර',
-    photo: '/student13.jpeg',
+    photo: '/student13.jpg',
   },
 ];
 
