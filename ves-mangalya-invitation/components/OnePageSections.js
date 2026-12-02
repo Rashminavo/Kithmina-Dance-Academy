@@ -7,7 +7,7 @@ const EVENT_DATE = '2026-12-13T07:45:00+05:30';
 
 const STUDENTS = [
   {
-    name: 'වියනකන්කානාම්ලාගේ ගිෂාන් කාවින්ග පෙරේරා',
+    name: 'වියනකම්කානමලාගේ ගිෂාන් කාවිංග පෙරේරා',
     age: 17,
     dob: '2009/09/03',
     school: 'තර්ස්ටන් විදුහල, කොළඹ',
@@ -260,7 +260,7 @@ function CountdownSection() {
   return (
     <>
       <span className="eyebrow">ඉතිරි කාලය</span>
-      <h2 className="title">සුභ මුහුර්තයට තව</h2>
+      <h2 className="title">සුභ මූර්තියට තව</h2>
       <Divider />
       <div className="cd-grid">
         {boxes.map(([label, value]) => (
